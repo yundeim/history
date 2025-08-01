@@ -1,0 +1,456 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дала Тұлғалары — Великие Личности Казахстана</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f5f5f5;
+            --text-color: #333;
+            --primary-color: #1a202c; /* Глубокий темно-синий */
+            --accent-color: #c09a5c; /* Элегантное золото */
+            --card-bg: #ffffff;
+            --shadow: 0px 8px 24px rgba(0, 0, 0, 0.05);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Manrope', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1588275968252-8757a353683a?q=80&w=2670&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin: 0 0 1rem;
+            text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.25);
+            background-color: #d4af37;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .person-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .person-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 16px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+            padding: 40px 20px 20px;
+            color: white;
+        }
+        
+        .card-overlay h3 {
+            font-family: var(--font-heading);
+            margin: 0 0 0.25rem;
+            font-size: 1.75rem;
+        }
+
+        .card-overlay p {
+            margin: 0;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Стили модального окна */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-color);
+            border-radius: 15px;
+            max-width: 900px;
+            width: 95%;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            transform: scale(0.95);
+            transition: var(--transition);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-image {
+            width: 35%;
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+
+        .modal-text {
+            padding: 40px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.2s;
+            border: none;
+            background: none;
+        }
+        
+        .modal-close:hover {
+            color: var(--primary-color);
+        }
+
+        .modal-text h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin: 0 0 1rem;
+            color: var(--primary-color);
+        }
+
+        .modal-text h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            background: var(--primary-color);
+            color: white;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                flex-direction: column;
+                height: 85vh;
+            }
+            .modal-image {
+                width: 100%;
+                height: 250px;
+            }
+            .modal-text {
+                padding: 25px;
+            }
+            .modal-text h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Дала Тұлғалары</h1>
+            <p>История Казахстана в лицах великих мыслителей, отважных батыров и мудрых правителей, чьи деяния и наследие сформировали нацию.</p>
+            <a href="https://ru.wikipedia.org/wiki/%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%D0%B0" target="_blank" class="hero-button">История Казахстана</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Галерея Великих Людей</h2>
+        
+        <div class="gallery-grid">
+            <div class="person-card" data-name="Керей-хан и Жанибек-хан" 
+                 data-img="1.jpg"
+                 data-bio="С именами чингизидов Керея (1425–1474) и Жанибека (1428–1480) связано возникновение Казахского ханства. После распада Золотой Орды в Узбекском ханстве начались междоусобицы. В 1465 году султаны Керей и Жанибек со своими племенами откочевали на запад. Эти племена стали называться казахами — 'вольными людьми'."
+                 data-story="Год откочевки, 1465-й, признан датой образования Казахского ханства. Керей стал первым казахским ханом, а Жанибек — его соправителем и главным помощником. С именем Жанибека связаны ключевые шаги по формированию государства: создание сильной армии, организация успешных военных походов, развитие торговли и справедливое распределение земель. Их совместное правление заложило фундамент казахской государственности.">
+                <img src="1.jpg" alt="Керей и Жанибек" class="card-image">
+                <div class="card-overlay">
+                    <h3>Керей и Жанибек</h3>
+                    <p>Основатели Казахского ханства</p>
+                </div>
+            </div>
+
+            <div class="person-card" data-name="Касым-хан"
+                 data-img="2.jpg"
+                 data-bio="Касым-хан (сын Жанибека) — правитель, при котором Казахское ханство достигло наивысшего расцвета. Он вошел в историю как 'собиратель казахских земель'. При нем к ханству были присоединены города Туркестана и основные районы Семиречья."
+                 data-story="Величие Касым-хана в том, что он сумел объединить почти все казахские роды и племена, расширив границы государства до их этнических пределов. Он не только расширял территории, но и укреплял государство изнутри. Касым-хан систематизировал правовые нормы, существовавшие в виде обычаев, и создал первый свод законов 'Қасым ханның қасқа жолы' ('Праведный путь Касым-хана'), который регулировал жизнь общества.">
+                <img src="2.jpg" alt="Касым-хан" class="card-image">
+                <div class="card-overlay">
+                    <h3>Касым-хан</h3>
+                    <p>Собиратель земель, Законодатель</p>
+                </div>
+            </div>
+
+            <div class="person-card" data-name="Казыбек би"
+                 data-img="3.jpg"
+                 data-bio="Казыбек би (1667–1764) — влиятельный государственный советник, выдающийся дипломат и один из трех великих биев казахского народа. Был одним из главных инициаторов объединения трех жузов в единое централизованное государство."
+                 data-story="Казыбек би прославился как невероятно мудрый судья, мастерски решавший самые сложные споры. Как дипломат, он виртуозно выстраивал отношения с соседями, предотвращая конфликты. Его главным убеждением было единство народа. Он стал одним из авторов свода законов 'Жеті Жарғы' — уникального кодекса, который исполнялся несколько веков и стал правовой основой Казахского ханства.">
+                <img src="3.jpg" alt="Казыбек би" class="card-image">
+                <div class="card-overlay">
+                    <h3>Казыбек би</h3>
+                    <p>Великий бий, Дипломат</p>
+                </div>
+            </div>
+            
+             <div class="person-card" data-name="Абылай хан"
+                 data-img="4.jpg"
+                 data-bio="Абылай хан (1711–1781) — одна из самых ярких и значимых фигур в истории Казахстана. Талантливый полководец, мудрый правитель и тонкий дипломат, он посвятил свою жизнь борьбе за независимость и единство казахского народа."
+                 data-story="Абылай хан проявил себя как гениальный стратег в боях против джунгарских завоевателей и других внешних угроз. Как дипломат, он умело лавировал между могущественными соседями — Китаем и Российской империей, используя их противоречия для сохранения суверенитета Казахского ханства. Ему удалось сплотить все три жуза, создав единое и сильное государство. Он также поощрял развитие земледелия, мечтая об оседлой жизни для своего народа.">
+                <img src="4.jpg" alt="Абылай хан" class="card-image">
+                <div class="card-overlay">
+                    <h3>Абылай хан</h3>
+                    <p>Хан, Полководец, Дипломат</p>
+                </div>
+            </div>
+            
+            <div class="person-card" data-name="Бухар-жырау"
+                 data-img="5.jpg"
+                 data-bio="Бухар-жырау Калкаманулы (1668–1781) — великий поэт, певец-импровизатор и мыслитель, чье творчество стало голосом степи. Он был носителем национальной идеи, призывал к справедливости, нравственности и добру."
+                 data-story="Бухар-жырау был не просто поэтом, а главным советником Абылай хана. Он обладал уникальным правом говорить хану правду, указывая на ошибки и предостерегая от тщеславия. В своих поэтических произведениях он призывал народ к единству перед лицом внешних врагов, формируя национальное самосознание казахов. Его творчество заложило основы казахской классической литературы.">
+                <img src="5.jpg" alt="Бухар-жырау" class="card-image">
+                <div class="card-overlay">
+                    <h3>Бухар-жырау</h3>
+                    <p>Поэт, Мыслитель</p>
+                </div>
+            </div>
+            
+            <div class="person-card" data-name="Курмангазы Сагырбайулы"
+                 data-img="6.jpg"
+                 data-bio="Курмангазы Сагырбайулы (1823–1896) — гениальный народный музыкант, композитор-кюйши, виртуозный домбрист. Он является основателем классической домбровой школы и символом казахской музыкальной культуры."
+                 data-story="Творчество Курмангазы было неразрывно связано с жизнью народа. В своих кюях он выражал протест против несправедливости и был рупором народно-освободительного движения, за что неоднократно преследовался властями. Его музыка, особенно знаменитый кюй «Сарыарка», стала вершиной казахской инструментальной музыки, раскрыв ее симфоническое начало и прославив душу Великой степи.">
+                <img src="6.jpg" alt="Курмангазы" class="card-image">
+                <div class="card-overlay">
+                    <h3>Курмангазы</h3>
+                    <p>Композитор-кюйши, Виртуоз</p>
+                </div>
+            </div>
+            
+            <div class="person-card" data-name="Чокан Уалиханов"
+                 data-img="7.jpg"
+                 data-bio="Чокан Уалиханов (1835–1865) — выдающийся ученый, историк, этнограф и путешественник. За свою короткую, но яркую жизнь он получил мировое признание как блестящий востоковед и исследователь Центральной Азии."
+                 data-story="Научный подвиг Уалиханова — его рискованная поездка в Кашгарию, регион, закрытый для европейцев. Собранные там материалы об истории и социальном строе Восточного Туркестана стали крупным вкладом в мировую науку. Его труды, посвященные истории, законам и культуре народов Центральной Азии, заложили основу для всех последующих научных исследований региона.">
+                <img src="7.jpg" alt="Чокан Уалиханов" class="card-image">
+                <div class="card-overlay">
+                    <h3>Чокан Уалиханов</h3>
+                    <p>Ученый, Историк, Путешественник</p>
+                </div>
+            </div>
+            
+            <div class="person-card" data-name="Абай Кунанбаев" 
+                 data-img="8.jpg"
+                 data-bio="Абай Кунанбаев (1845–1904) — знаковая фигура казахской культуры, великий поэт, мыслитель, народный просветитель и основоположник казахской письменной литературы. Его имя известно во всем мире, а его творчество является духовным достоянием нации."
+                 data-story="Абай был сторонником демократии и просвещения. Его знаменитая прозаическая поэма 'Слова назидания' ('Қара сөз') — это сборник притч и философских размышлений на темы морали, права и истории. Эти идеи оказали огромное влияние на формирование казахской национальной интеллигенции. Творчество Абая, переведенное на многие языки, стало мостом между казахской культурой и миром.">
+                <img src="8.jpg" alt="Абай Кунанбаев" class="card-image">
+                <div class="card-overlay">
+                    <h3>Абай Кунанбаев</h3>
+                    <p>Поэт, Мыслитель, Реформатор</p>
+                </div>
+            </div>
+            
+            <div class="person-card" data-name="Каныш Сатпаев"
+                 data-img="9.jpg"
+                 data-bio="Каныш Сатпаев (1899–1964) — ученый-геолог с мировым именем, организатор науки и первый президент Академии наук Казахстана. Его деятельность оказала колоссальное влияние на экономическое развитие страны."
+                 data-story="Величие Сатпаева заключается в его научных открытиях и организаторском таланте. Он открыл крупнейшее в мире Джезказганское месторождение меди и участвовал в освоении запасов марганца. Он основал казахскую школу геологии и превратил Институт геологических наук в мощный центр по изучению минеральных ресурсов. Его проекты до сих пор являются основой промышленности Казахстана.">
+                <img src="9.jpg" alt="Каныш Сатпаев" class="card-image">
+                <div class="card-overlay">
+                    <h3>Каныш Сатпаев</h3>
+                    <p>Ученый-геолог, Основатель АН</p>
+                </div>
+            </div>
+            
+            <div class="person-card" data-name="Бауыржан Момышулы"
+                 data-img="10.jpg"
+                 data-bio="Бауыржан Момышулы (1910–1982) — легендарный военачальник, герой Второй мировой войны, писатель. Прославился в тяжелейших боях за Москву, где его тактический гений помог сберечь жизни тысяч солдат."
+                 data-story="Тактика ведения боя, разработанная Момышулы и известная как 'спираль Бауыржана', вошла в учебники военных академий многих стран мира. Он был не просто отважным офицером, а настоящим стратегом. После войны он стал известным писателем, а его дневники легли в основу знаменитой книги А. Бека 'Волоколамское шоссе'. Для народа он стал символом мужества, чести и военной мудрости.">
+                <img src="10.jpg" alt="Бауыржан Момышулы" class="card-image">
+                <div class="card-overlay">
+                    <h3>Бауыржан Момышулы</h3>
+                    <p>Военачальник, Герой, Писатель</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <img id="modal-image" src="" alt="" class="modal-image">
+            <div class="modal-text">
+                <button id="modal-close" class="modal-close">&times;</button>
+                <h2 id="modal-name"></h2>
+                <h3>Биография</h3>
+                <p id="modal-bio"></p>
+                <h3>Путь к Величию</h3>
+                <p id="modal-story"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025. Дала Тұлғалары. История Казахстана в Лицах.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.person-card');
+            const modal = document.getElementById('modal');
+            const modalCloseBtn = document.getElementById('modal-close');
+            
+            const modalImage = document.getElementById('modal-image');
+            const modalName = document.getElementById('modal-name');
+            const modalBio = document.getElementById('modal-bio');
+            const modalStory = document.getElementById('modal-story');
+
+            // Открытие модального окна
+            const openModal = (card) => {
+                modalImage.src = card.dataset.img;
+                modalName.textContent = card.dataset.name;
+                modalBio.textContent = card.dataset.bio;
+                modalStory.textContent = card.dataset.story;
+                modal.classList.add('active');
+            };
+
+            // Закрытие модального окна
+            const closeModal = () => {
+                modal.classList.remove('active');
+            };
+
+            // Навешиваем обработчик на каждую карточку
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    openModal(card);
+                });
+            });
+
+            // Закрытие по клику на крестик
+            modalCloseBtn.addEventListener('click', closeModal);
+
+            // Закрытие по клику на фон
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Закрытие по клавише Escape
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
